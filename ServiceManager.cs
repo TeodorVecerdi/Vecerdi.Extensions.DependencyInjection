@@ -35,7 +35,7 @@ public sealed partial class ServiceManager : IKeyedServiceProvider {
     private readonly List<IHostedService> m_HostedServices = [];
     private readonly HostApplicationLifetime m_Lifetime = new(SynchronizationContext.Current);
     private ConfigurationManager? m_Configuration;
-    private IServiceProvider? m_ServiceProvider;
+    private ServiceProvider? m_ServiceProvider;
     private Task m_Startup = Task.CompletedTask;
     private IDisposable? m_CodeLifetimeRegistration;
 
@@ -286,11 +286,7 @@ public sealed partial class ServiceManager : IKeyedServiceProvider {
             throw new InvalidOperationException("ServiceManager is not initialized yet");
         }
 
-        if (m_ServiceProvider is IKeyedServiceProvider keyedServiceProvider) {
-            return keyedServiceProvider.GetKeyedService(serviceType, serviceKey);
-        }
-
-        throw new InvalidOperationException("The underlying service provider does not support keyed services.");
+        return m_ServiceProvider.GetKeyedService(serviceType, serviceKey);
     }
 
     public object GetRequiredKeyedService(Type serviceType, object? serviceKey) {
@@ -363,7 +359,9 @@ public sealed partial class ServiceManager : IKeyedServiceProvider {
     // Logging is optional. Without it registered, a failure goes straight to the console; its trace names the service.
     private static void LogError(ILogger? logger, Exception exception, string message, params object?[] args) {
         if (logger is not null) {
+#pragma warning disable CA2254 // it's a wrapper method
             logger.LogError(exception, message, args);
+#pragma warning restore CA2254
         } else {
             Debug.LogException(exception);
         }
