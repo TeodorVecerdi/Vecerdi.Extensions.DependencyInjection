@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using Debug = UnityEngine.Debug;
+using ThreadState = System.Threading.ThreadState;
 
 namespace Vecerdi.Extensions.Lifetime;
 
@@ -34,8 +35,8 @@ internal sealed class LifetimeController {
     }
 
     public IDisposable Register(string owner, Action<CodeLifetimeEnd> stop) {
-        if (owner is null) throw new ArgumentNullException(nameof(owner));
-        if (stop is null) throw new ArgumentNullException(nameof(stop));
+        ArgumentNullException.ThrowIfNull(owner);
+        ArgumentNullException.ThrowIfNull(stop);
 
         var registration = new Registration(this, owner, stop);
         CodeLifetimeEnd ending;
@@ -54,8 +55,8 @@ internal sealed class LifetimeController {
     }
 
     public void Track(string owner, Task work) {
-        if (owner is null) throw new ArgumentNullException(nameof(owner));
-        if (work is null) throw new ArgumentNullException(nameof(work));
+        ArgumentNullException.ThrowIfNull(owner);
+        ArgumentNullException.ThrowIfNull(work);
         if (work.IsCompleted) return;
 
         lock (m_Gate) {
@@ -65,8 +66,8 @@ internal sealed class LifetimeController {
     }
 
     public void Track(string owner, Thread thread) {
-        if (owner is null) throw new ArgumentNullException(nameof(owner));
-        if (thread is null) throw new ArgumentNullException(nameof(thread));
+        ArgumentNullException.ThrowIfNull(owner);
+        ArgumentNullException.ThrowIfNull(thread);
 
         lock (m_Gate) {
             m_Threads.RemoveAll(static entry => HasExited(entry.Thread));
@@ -164,7 +165,7 @@ internal sealed class LifetimeController {
         return remaining > TimeSpan.Zero;
     }
 
-    private static bool IsUnstarted(Thread thread) => (thread.ThreadState & System.Threading.ThreadState.Unstarted) != 0;
+    private static bool IsUnstarted(Thread thread) => (thread.ThreadState & ThreadState.Unstarted) != 0;
 
     private static bool HasExited(Thread thread) => !thread.IsAlive && !IsUnstarted(thread);
 
