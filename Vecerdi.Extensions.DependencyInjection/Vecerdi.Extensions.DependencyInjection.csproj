@@ -4,14 +4,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Remove="Tests/**" />
-        <Compile Remove="Lifetime/**" />
-        <Compile Remove="Analyzers~/**" />
-        <Compile Remove="Documentation~/**" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
     </ItemGroup>
 
     <ItemGroup>
