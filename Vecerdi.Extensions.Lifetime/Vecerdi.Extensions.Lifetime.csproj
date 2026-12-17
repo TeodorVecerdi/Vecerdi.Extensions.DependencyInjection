@@ -1,6 +1,7 @@
 <Project Sdk="Unity.Sdk">
     <PropertyGroup>
         <AssemblyName>Vecerdi.Extensions.Lifetime</AssemblyName>
+        <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
