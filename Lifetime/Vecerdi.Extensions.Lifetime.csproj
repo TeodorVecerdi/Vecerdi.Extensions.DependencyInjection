@@ -1,0 +1,14 @@
+<Project Sdk="Unity.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Lifetime</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="Tests/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+</Project>
