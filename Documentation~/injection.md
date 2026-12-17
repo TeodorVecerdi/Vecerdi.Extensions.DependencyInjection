@@ -4,12 +4,12 @@ description: How MonoBehaviours receive services - the inject attributes, BaseMo
 order: 2
 tags: [injection]
 sources:
-  - Attributes/
-  - BaseMonoBehaviour.cs
-  - Extensions/MonoBehaviourExtensions.cs
-  - Interfaces/
-  - Infrastructure/
-  - Internal/BehaviourServices.cs
+  - Vecerdi.Extensions.DependencyInjection/Attributes/
+  - Vecerdi.Extensions.DependencyInjection/BaseMonoBehaviour.cs
+  - Vecerdi.Extensions.DependencyInjection/Extensions/MonoBehaviourExtensions.cs
+  - Vecerdi.Extensions.DependencyInjection/Interfaces/
+  - Vecerdi.Extensions.DependencyInjection/Infrastructure/
+  - Vecerdi.Extensions.DependencyInjection/Internal/BehaviourServices.cs
 ---
 
 # Injection

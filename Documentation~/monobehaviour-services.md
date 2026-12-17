@@ -4,9 +4,9 @@ description: Registering MonoBehaviours as services, MonoSingleton<T>, and how s
 order: 3
 tags: [registration, singletons]
 sources:
-  - Extensions/MonoBehaviourServiceCollectionExtensions.cs
-  - Internal/BehaviourServices.cs
-  - Singletons/
+  - Vecerdi.Extensions.DependencyInjection/Extensions/MonoBehaviourServiceCollectionExtensions.cs
+  - Vecerdi.Extensions.DependencyInjection/Internal/BehaviourServices.cs
+  - Vecerdi.Extensions.DependencyInjection/Singletons/
   - Analyzers~/src/Vecerdi.Extensions.DependencyInjection.Analyzers/Analyzers/
   - Analyzers~/src/Vecerdi.Extensions.DependencyInjection.Analyzers/FixProviders/
 ---

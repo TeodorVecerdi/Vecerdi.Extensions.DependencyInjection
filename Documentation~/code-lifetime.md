@@ -4,18 +4,18 @@ description: Vecerdi.Extensions.Lifetime - tying threads, servers, and loops to 
 order: 6
 tags: [lifecycle, lifetime]
 sources:
-  - Lifetime/
+  - Vecerdi.Extensions.Lifetime/
 ---
 
 # Code lifetime
 
 `CodeLifetime` is the lifetime of the currently loaded code: it ends when the editor reloads code or quits, and when a
 player quits. Anything that owns a thread, socket, file watcher, timer or long-running loop outside a play session
-ties its shutdown to it, so nothing outlives the code that started it. On CoreCLR, that's what lets an unloaded code
-generation be garbage-collected; on Mono, it keeps shutdown orderly.
+ties its shutdown to it, so nothing outlives the code that started it and an unloaded code generation can be
+garbage-collected.
 
-It lives in its own assembly, `Vecerdi.Extensions.Lifetime` (in `Lifetime/`), with no references: reference that
-asmdef without pulling in the container or any NuGet package.
+It lives in its own assembly, `Vecerdi.Extensions.Lifetime`, with no references, so you can use it without pulling in
+the container or any NuGet package.
 
 > [!NOTE]
 > The container's [lifecycle](lifecycle.md) covers one play session. With domain reload off, many play sessions run
