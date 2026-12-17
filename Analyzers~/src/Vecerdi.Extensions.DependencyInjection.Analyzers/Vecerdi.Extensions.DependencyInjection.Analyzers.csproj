@@ -26,12 +26,12 @@
     </ItemGroup>
 
     <!--
-        A Release build publishes the DLL (+ XML docs) into the DI package's Analyzers/ folder, where its .meta
+        A Release build publishes the DLL (+ XML docs) into the DI project's Analyzers/ folder (Vecerdi.Extensions.DependencyInjection/Analyzers/), where its .meta
         labels it RoslynAnalyzer, so the generator Unity loads never drifts from this source.
     -->
     <Target Name="PublishToDependencyInjection" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
-        <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).xml" DestinationFolder="$(MSBuildThisFileDirectory)..\..\..\Analyzers\" SkipUnchangedFiles="true" />
-        <Message Importance="high" Text="Published $(TargetName) $(Version) to DependencyInjection/Analyzers/" />
+        <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).xml" DestinationFolder="$(MSBuildThisFileDirectory)..\..\..\Vecerdi.Extensions.DependencyInjection\Analyzers\" SkipUnchangedFiles="true" />
+        <Message Importance="high" Text="Published $(TargetName) $(Version) to DependencyInjection/Vecerdi.Extensions.DependencyInjection/Analyzers/" />
     </Target>
 
 </Project>

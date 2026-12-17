@@ -1,26 +1,26 @@
-<Project Sdk="Unity.Test.Sdk">
+<Project Sdk="Unity.Sdk">
     <PropertyGroup>
-        <AssemblyName>Vecerdi.Extensions.DependencyInjection.Tests</AssemblyName>
-        <UnityPlatformInclude>Editor</UnityPlatformInclude>
+        <AssemblyName>Vecerdi.Extensions.DependencyInjection</AssemblyName>
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../Vecerdi.Extensions.DependencyInjection.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
         <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
-        <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
         <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
     </ItemGroup>
 
     <ItemGroup>
+        <Reference Include="Microsoft.Extensions.Configuration.dll" />
         <Reference Include="Microsoft.Extensions.Configuration.Abstractions.dll" />
         <Reference Include="Microsoft.Extensions.DependencyInjection.dll" />
+        <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
         <Reference Include="Microsoft.Extensions.Diagnostics.Abstractions.dll" />
         <Reference Include="Microsoft.Extensions.FileProviders.Abstractions.dll" />
         <Reference Include="Microsoft.Extensions.Hosting.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.Logging.Abstractions.dll" />
         <Reference Include="Microsoft.Extensions.Options.dll" />
         <Reference Include="Microsoft.Extensions.Primitives.dll" />
     </ItemGroup>
