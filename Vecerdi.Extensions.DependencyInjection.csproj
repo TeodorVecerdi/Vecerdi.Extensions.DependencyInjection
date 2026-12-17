@@ -1,0 +1,34 @@
+<Project Sdk="Unity.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.DependencyInjection</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="Tests/**" />
+        <Compile Remove="Lifetime/**" />
+        <Compile Remove="Analyzers~/**" />
+        <Compile Remove="Documentation~/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Microsoft.Extensions.Configuration.dll" />
+        <Reference Include="Microsoft.Extensions.Configuration.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.DependencyInjection.dll" />
+        <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.Diagnostics.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.FileProviders.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.Hosting.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.Logging.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.Options.dll" />
+        <Reference Include="Microsoft.Extensions.Primitives.dll" />
+    </ItemGroup>
+</Project>
