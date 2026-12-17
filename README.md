@@ -19,7 +19,7 @@ receive them through `[Inject]` properties.
 
 ## Quick start
 
-Add the repository under `Assets/` (as a git submodule, or copied), along with the NuGet packages listed in
+Add the repository under `Assets/` (as a git submodule, or copied) and set the project up as described in
 [Getting started](Documentation~/getting-started.md#requirements). Then register your services:
 
 ```csharp

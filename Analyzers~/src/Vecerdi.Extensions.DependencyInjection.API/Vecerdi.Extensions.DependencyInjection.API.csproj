@@ -7,7 +7,7 @@
         only matches them by name.)
     -->
     <PropertyGroup>
-        <TargetFramework>netstandard2.1</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <IsPackable>false</IsPackable>
         <ImplicitUsings>disable</ImplicitUsings>
 
@@ -19,7 +19,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="..\..\..\GlobalUsings.cs;..\..\..\Attributes\*.cs;..\..\..\Infrastructure\ITypeInjector.cs;..\..\..\Infrastructure\ITypeInjectorResolver.cs;..\..\..\Infrastructure\TypeInjectorResolverContext.cs" LinkBase="DependencyInjection" />
+        <Compile Include="..\..\..\Vecerdi.Extensions.DependencyInjection\GlobalUsings.cs;..\..\..\Vecerdi.Extensions.DependencyInjection\Attributes\*.cs;..\..\..\Vecerdi.Extensions.DependencyInjection\Infrastructure\ITypeInjector.cs;..\..\..\Vecerdi.Extensions.DependencyInjection\Infrastructure\ITypeInjectorResolver.cs;..\..\..\Vecerdi.Extensions.DependencyInjection\Infrastructure\TypeInjectorResolverContext.cs" LinkBase="DependencyInjection" />
     </ItemGroup>
 
     <ItemGroup>

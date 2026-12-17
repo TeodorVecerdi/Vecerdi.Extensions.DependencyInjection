@@ -4,8 +4,8 @@ description: Requirements, installation, and registering your first services wit
 order: 1
 tags: [getting-started, registration]
 sources:
-  - ServiceManager.cs
-  - Vecerdi.Extensions.DependencyInjection.asmdef
+  - Vecerdi.Extensions.DependencyInjection/ServiceManager.cs
+  - Vecerdi.Extensions.DependencyInjection/Vecerdi.Extensions.DependencyInjection.csproj
 ---
 
 # Getting started
@@ -16,24 +16,42 @@ in a scene.
 
 ## Requirements
 
-- **Unity 6.5 or later.** Teardown runs from Unity's lifecycle attributes (`[OnExitingPlayMode]`), which earlier
-  versions lack.
-- **Modern C#.** The source uses C# 12+ features: Unity 6 with
-  [UnityRoslynUpdater](https://github.com/DaZombieKiller/UnityRoslynUpdater) on Mono, or Unity 7, which ships them.
-- **NuGet packages** (for example through NuGetForUnity): `Microsoft.Extensions.DependencyInjection`,
-  `Microsoft.Extensions.Hosting.Abstractions`, `Microsoft.Extensions.Configuration`,
-  `Microsoft.Extensions.Logging.Abstractions` and `PolySharp`.
+- **Unity 7**, compiling scripts with MSBuild, which is the default there.
+- **The NuGet host patch.** The package uses `Microsoft.Extensions.DependencyInjection`,
+  `Microsoft.Extensions.Hosting.Abstractions`, `Microsoft.Extensions.Configuration` and
+  `Microsoft.Extensions.Logging.Abstractions`. They are `PackageReference`s in its projects and Unity restores them, but
+  its editor doesn't load their assemblies on its own. Install the patch with
+  [UnityRoslynUpdater](https://github.com/TeodorVecerdi/UnityRoslynUpdater)'s `nuget` operation (`--only nuget`).
+
+The NuGet versions come from the `Directory.Packages.props` of the project that holds this package, or from the one in
+this repository when there is none.
 
 ## Installation
 
 The package is embedded rather than installed from a registry: add the repository under `Assets/` as a git submodule
-(or copy it). It contains three assemblies:
+(or copy it). Each assembly is a hand-written project in a folder of its own:
 
-| Assembly | Folder | Purpose |
-|---|---|---|
-| `Vecerdi.Extensions.DependencyInjection` | package root | The container, injection, `MonoBehaviour` integration |
-| `Vecerdi.Extensions.Lifetime` | `Lifetime/` | [Code lifetime](code-lifetime.md); no references, usable on its own |
-| `Vecerdi.Extensions.DependencyInjection.Analyzers` | `Analyzers/` | Roslyn DLL, applied automatically: the [injector generator](source-generation.md) and the [VDI0008 analyzer](monobehaviour-services.md#how-singletons-resolve) |
+| Assembly | Purpose |
+|---|---|
+| `Vecerdi.Extensions.DependencyInjection` | The container, injection, `MonoBehaviour` integration |
+| `Vecerdi.Extensions.Lifetime` | [Code lifetime](code-lifetime.md); no references, usable on its own |
+| `Vecerdi.Extensions.DependencyInjection.Analyzers` | Roslyn DLL in `Vecerdi.Extensions.DependencyInjection/Analyzers/`, applied automatically: the [injector generator](source-generation.md) and the [VDI0008 analyzer](monobehaviour-services.md#how-singletons-resolve) |
+
+### Referencing it
+
+Assembly definitions, and scripts outside any, reach the package once the project imports its `Package.Build.targets`.
+Create `UnityProject.Build.targets` in the project's root folder, beside `Assets`, or add the line to the one you have:
+
+```xml
+<Project>
+    <Import Project="$(MSBuildThisFileDirectory)Assets/**/Package.Build.targets" />
+</Project>
+```
+
+Scripts outside any assembly definition can then use the package directly, and an assembly definition lists
+`Vecerdi.Extensions.DependencyInjection` and `Vecerdi.Extensions.Lifetime` as it needs them. A hand-written project
+references them by path, or by name with the lookup in
+[Vecerdi.Extensions.Logging's README](https://github.com/TeodorVecerdi/Vecerdi.Extensions.Logging#embedded-under-assets).
 
 ## Registering services
 

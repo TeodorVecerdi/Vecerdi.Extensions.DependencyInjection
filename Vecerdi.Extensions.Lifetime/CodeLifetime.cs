@@ -9,8 +9,7 @@ namespace Vecerdi.Extensions.Lifetime;
 /// <summary>
 /// The lifetime of the currently loaded code: it ends when the editor reloads code or quits, and when a player quits.
 /// Anything that owns a thread, socket, watcher, timer or long-running loop outside a play session ties its shutdown
-/// to it, so nothing outlives the code that started it. On CoreCLR that is what lets an unloaded code generation be
-/// collected; on Mono it keeps shutdown orderly. The DI host's <c>IHostApplicationLifetime</c> is the play-session
+/// to it, so nothing outlives the code that started it and an unloaded code generation can be collected. The DI host's <c>IHostApplicationLifetime</c> is the play-session
 /// counterpart; with domain reload off, many play sessions run inside one code lifetime.
 /// </summary>
 /// <remarks>

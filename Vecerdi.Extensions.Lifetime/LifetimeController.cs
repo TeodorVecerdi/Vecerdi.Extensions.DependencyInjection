@@ -14,7 +14,7 @@ internal sealed class LifetimeController {
     // A stop callback slower than this is reported: callbacks run on the reload/quit critical path.
     private static readonly TimeSpan s_SlowCallbackThreshold = TimeSpan.FromMilliseconds(100);
 
-    private readonly object m_Gate = new();
+    private readonly Lock m_Gate = new();
     private readonly CancellationTokenSource m_Cts = new();
     private readonly List<Registration> m_Callbacks = [];
     private readonly List<(string Owner, Task Work)> m_Work = [];

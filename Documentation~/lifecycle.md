@@ -4,8 +4,8 @@ description: When the container is built, when hosted services run, what IHostAp
 order: 4
 tags: [lifecycle, hosted-services]
 sources:
-  - ServiceManager.cs
-  - Internal/HostApplicationLifetime.cs
+  - Vecerdi.Extensions.DependencyInjection/ServiceManager.cs
+  - Vecerdi.Extensions.DependencyInjection/Internal/HostApplicationLifetime.cs
 ---
 
 # Lifecycle

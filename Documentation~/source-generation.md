@@ -4,10 +4,10 @@ description: The bundled source generator - declaring a context, wiring the reso
 order: 5
 tags: [injection, source-generation]
 sources:
-  - Analyzers/
+  - Vecerdi.Extensions.DependencyInjection/Analyzers/
   - Analyzers~/src/Vecerdi.Extensions.DependencyInjection.Analyzers/
-  - Infrastructure/TypeInjectorResolverContext.cs
-  - Attributes/ExcludeFromInjectionGenerationAttribute.cs
+  - Vecerdi.Extensions.DependencyInjection/Infrastructure/TypeInjectorResolverContext.cs
+  - Vecerdi.Extensions.DependencyInjection/Attributes/ExcludeFromInjectionGenerationAttribute.cs
 ---
 
 # Source-generated injection
@@ -61,7 +61,7 @@ MyGame.Composition     ← references all three; sets ServiceManager.Resolver
 
 That place is usually an assembly of its own. Setting the resolver means naming every context type, and an assembly
 can't reference one that already references it, so the setup has to sit above all of them: a small composition
-assembly whose asmdef references every assembly with a context (plus this package).
+assembly that references every assembly with a context (plus this package).
 
 ```csharp
 using UnityEngine;
