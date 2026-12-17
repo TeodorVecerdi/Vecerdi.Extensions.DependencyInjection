@@ -22,7 +22,7 @@ namespace Vecerdi.Extensions.DependencyInjection.Infrastructure;
 /// </remarks>
 internal sealed class InjectedInstancesTracker {
     private const int SweepInterval = 512;
-    private readonly object m_Gate = new();
+    private readonly Lock m_Gate = new();
     private readonly HashSet<EntityId> m_Instances = [];
     private int m_OperationsSinceSweep;
 

@@ -31,7 +31,7 @@ public sealed partial class ServiceManager : IKeyedServiceProvider {
     private static readonly List<Action> s_PostTeardownActions = [];
     private static ServiceManager? s_Instance;
 
-    private readonly object m_HostedServicesGate = new();
+    private readonly Lock m_HostedServicesGate = new();
     private readonly List<IHostedService> m_HostedServices = [];
     private readonly HostApplicationLifetime m_Lifetime = new(SynchronizationContext.Current);
     private ConfigurationManager? m_Configuration;
