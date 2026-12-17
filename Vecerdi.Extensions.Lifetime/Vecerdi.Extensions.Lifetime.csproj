@@ -1,0 +1,11 @@
+<Project Sdk="Unity.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Lifetime</AssemblyName>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Unity.Test.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Lifetime.Tests</AssemblyName>
+        <Nullable>enable</Nullable>
+        <UnityPlatformInclude>Editor</UnityPlatformInclude>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Vecerdi.Extensions.Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+</Project>

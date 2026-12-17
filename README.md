@@ -67,8 +67,13 @@ That's it: `BaseMonoBehaviour` injects in `Awake`. For a component that can't ch
 
 ## Requirements
 
-Unity 6.5 or later, and C# 12+ language features (Unity 6 with
-[UnityRoslynUpdater](https://github.com/DaZombieKiller/UnityRoslynUpdater), or Unity 7).
+Unity 7, compiling scripts with MSBuild (its default): the projects are hand-written `Unity.Sdk` projects, not
+assembly definitions, so Unity 6 can't build them.
+
+The Microsoft.Extensions packages it uses are `PackageReference`s. Unity 7 restores them, but its editor doesn't load
+their assemblies on its own: install the NuGet host patch into the editor with [UnityRoslynUpdater](https://github.com/TeodorVecerdi/UnityRoslynUpdater)'s `nuget`
+operation (`--only nuget`). The versions come from the `Directory.Packages.props` of the project that holds this one,
+or from this repository's own when there is none.
 
 ## License
 
